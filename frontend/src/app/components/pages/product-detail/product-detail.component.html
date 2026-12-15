@@ -1,0 +1,60 @@
+<div class="container py-4">
+  <a mat-button routerLink="/shop" class="mb-3">
+    <mat-icon>arrow_back</mat-icon> Back to shop
+  </a>
+
+  @if (product) {
+    <div class="row g-4 mb-5">
+      <div class="col-md-5">
+        <div class="photo">
+          <img [src]="product.image" [alt]="product.name">
+        </div>
+      </div>
+
+      <div class="col-md-7">
+        <h1 class="h3">{{ product.name }}</h1>
+        <p class="text-secondary">
+          <span class="text-warning">★</span> {{ product.rating }} ({{ product.reviews }} reviews)
+        </p>
+        <p class="h4">
+          {{ product.price | currency:'INR' }}
+          @if (product.oldPrice && product.oldPrice > product.price) {
+            <del class="fs-6 text-secondary ms-2">{{ product.oldPrice | currency:'INR' }}</del>
+          }
+        </p>
+        @if (product.category) {
+          <p>Category: {{ product.category }}</p>
+        }
+        <p>{{ product.description }}</p>
+                <button type="button" class="btn btn-dark me-2" (click)="orderNow(product)">
+          Order Now
+        </button>
+                @if (cart.has(product._id)) {
+          <a mat-flat-button routerLink="/bag">Go to Bag</a>
+        }
+        @else {
+          <button mat-flat-button type="button" (click)="cart.add(product)">
+            <mat-icon>shopping_bag</mat-icon> Add to Bag
+          </button>
+        }
+        <button mat-stroked-button type="button" class="ms-2" (click)="wishlist.toggle(product)">
+          <mat-icon>{{ wishlist.has(product._id) ? 'favorite' : 'favorite_border' }}</mat-icon>
+          {{ wishlist.has(product._id) ? 'Wishlisted' : 'Wishlist' }}
+        </button>
+      </div>
+    </div>
+  } @else {
+    <p>{{ message }}</p>
+  }
+
+  @if (others.length) {
+    <h2 class="h4 mb-3">More products</h2>
+    <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3">
+      @for (item of others; track item._id) {
+        <div class="col">
+          <app-product-card [product]="item" />
+        </div>
+      }
+    </div>
+  }
+</div>

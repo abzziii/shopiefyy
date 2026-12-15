@@ -1,0 +1,16 @@
+<section class="features-strip">
+
+  @for (feature of features; track feature.title) {
+    <a [routerLink]="feature.route" class="feature-item">
+
+      <i class="bi" [ngClass]="feature.icon"></i>
+
+      <div class="feature-content">
+        <h4>{{ feature.title }}</h4>
+        <p>{{ feature.description }}</p>
+      </div>
+
+    </a>
+  }
+
+</section>

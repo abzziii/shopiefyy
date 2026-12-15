@@ -1,0 +1,228 @@
+/* =================================
+   GLOBAL APPLICATION STYLES
+================================= */
+
+:root {
+  --primary: #ff4f18;
+  --dark: #111111;
+  --gray: #6b7280;
+  --light: #F7F6F4;
+  --border: #e5e7eb;
+  --card-bg: #f7f7f7;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  color: var(--dark);
+  background: var(--light);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+
+
+/* =================================
+   ANGULAR MATERIAL SEARCH FIELD
+================================= */
+
+.search-field {
+  --mat-form-field-container-height: 40px;
+  --mat-form-field-container-vertical-padding: 8px;
+  --mat-form-field-outlined-container-shape: 20px;
+}
+
+.search-field .mat-mdc-text-field-wrapper {
+  padding: 0 8px;
+}
+
+.search-field .mat-mdc-form-field-infix {
+  min-height: 42px;
+  padding-top: 9px;
+  padding-bottom: 9px;
+}
+
+/* =================================
+   HEADER - PROFILE / WISHLIST / BAG
+================================= */
+
+.header .action .mat-mdc-button-persistent-ripple::before {
+  background: transparent !important;
+}
+
+.header .action .mat-ripple-element {
+  display: none;
+}
+
+/* =================================
+   HEADER CATEGORIES DROPDOWN
+================================= */
+
+/* Categories trigger button */
+.header .category-trigger {
+  width: auto;
+  min-width: auto;
+  height: 80px;
+  margin-top: 0;
+  padding: 0 8px;
+  background: transparent;
+  color: var(--dark);
+  border-radius: 0;
+  font-size: 14px;
+  font-weight: 400;
+  border-bottom: 3px solid transparent;
+  box-shadow: none;
+}
+
+.header .category-trigger:hover {
+  color: var(--primary);
+  background: transparent;
+}
+
+/* Dropdown panel */
+.mat-mdc-menu-panel {
+  min-width: 210px !important;
+  max-width: 260px !important;
+  border-radius: 6px !important;
+  background: #ffffff !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12) !important;
+}
+
+/* Dropdown items */
+.mat-mdc-menu-item {
+  min-height: 44px !important;
+  font-size: 14px !important;
+  color: var(--dark) !important;
+}
+
+/* Dropdown hover */
+.mat-mdc-menu-item:hover {
+  background: #fff1ec !important;
+  color: var(--primary) !important;
+}
+
+/* Dropdown text */
+.mat-mdc-menu-item .mat-mdc-menu-item-text {
+  font-weight: 400;
+}
+
+/* Remove unwanted ripple background */
+.mat-mdc-menu-item .mat-mdc-menu-item-persistent-ripple::before {
+  background: transparent !important;
+}
+
+/* =================================
+   LOGIN & REGISTER PAGE
+================================= */
+
+.login-container {
+  width: 360px;
+  margin: 80px auto;
+  padding: 30px 25px;
+  border-radius: 10px;
+  background: #F7F6F4;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.login-container h2 {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.login-container .form-group {
+  margin-bottom: 18px;
+}
+
+.login-container label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+.login-container input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.login-container input:focus {
+  outline: none;
+  border-color: #1976d2;
+}
+
+.login-container small {
+  color: red;
+  font-size: 12px;
+  margin-top: 4px;
+  display: block;
+}
+
+/* Login / Register buttons */
+.login-container button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  background: #1976d2;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.login-container button:hover {
+  background: #135ba1;
+}
+
+/* password hide and visible btn  */
+.position-relative input {
+  margin: 0;
+}
+
+.position-relative button {
+  width: auto;
+  margin: 0;
+  background: transparent;
+  color: #555;
+}
+.position-relative button:hover{
+  background: transparent;
+}
+
+/* Register text */
+.register-text {
+  text-align: center;
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+.register-text a {
+  color: #1976d2;
+  text-decoration: none;
+  font-weight: 500;
+}
+/* bestseller css */
+.badge-best {
+  position: absolute; top: 12px; left: 12px; z-index: 1;
+  padding: 4px 10px; border-radius: 12px;
+  background: #fbb829; font-size: 11px; font-weight: 700;
+}

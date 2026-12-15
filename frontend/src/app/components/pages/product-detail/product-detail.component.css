@@ -1,0 +1,13 @@
+.photo {
+  background: var(--card-bg);
+  border-radius: 12px;
+  padding: 24px;
+  aspect-ratio: 1;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}

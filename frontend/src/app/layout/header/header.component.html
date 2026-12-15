@@ -1,0 +1,93 @@
+<header class="header">
+  <a routerLink="/home" class="logo">Shopie<span>fyy</span></a>
+<nav class="nav">
+
+  @for (item of menu; track item.label) {
+    <a
+      [routerLink]="item.link"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }">
+      {{ item.label }}
+    </a>
+  }
+  <!-- Categories Dropdown -->
+  <button
+    mat-button
+    class="category-trigger"
+    [matMenuTriggerFor]="categoryMenu">
+   Categories
+    <mat-icon class="dropdown-icon">keyboard_arrow_down</mat-icon>
+  </button>
+
+
+  <mat-menu #categoryMenu="matMenu">
+    @for (category of categories; track category.slug) {
+      <button
+        mat-menu-item
+     routerLink="/shop" [queryParams]="{ category: category.name }">
+        {{ category.name }}
+      </button>
+    }
+  </mat-menu>
+</nav>
+
+  <mat-form-field appearance="outline" class="search-field" subscriptSizing="dynamic">
+    <mat-icon matPrefix>search</mat-icon>
+    <input
+      matInput
+      #searchInput
+      type="text"
+      placeholder="Search for products, brands and more"
+      (keyup.enter)="onSearch(searchInput)"
+    />
+  </mat-form-field>
+
+  <div class="actions">
+      @if (auth.user(); as user) {
+      <button mat-button type="button" class="action profile" (click)="auth.logout()">
+        <div class="action-inner">
+          <mat-icon>logout</mat-icon>
+          <span>Logout ({{ user.name }})</span>
+        </div>
+      </button>
+    }
+    @else {
+      <a mat-button routerLink="/login" class="action profile">
+        <div class="action-inner">
+          <mat-icon>person_outline</mat-icon>
+          <span>Profile</span>
+        </div>
+      </a>
+    }
+
+        @if (auth.user()) {
+      <button mat-button class="action" routerLink="/my-orders">
+        <div class="action-inner">
+          <mat-icon>receipt_long</mat-icon>
+          <span>Orders</span>
+        </div>
+      </button>
+    }
+   <a>
+       <button mat-button class="action" routerLink="/wishlist">
+      <div class="action-inner">
+        <mat-icon>favorite_border</mat-icon>
+        <span>Wishlist</span>
+      </div>
+    </button>
+  </a>
+           <button mat-button class="action" routerLink="/bag">
+      <div class="action-inner">
+        <span class="position-relative d-inline-block">
+          <mat-icon>shopping_bag</mat-icon>
+          @if (cartCount() > 0) {
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+              {{ cartCount() }}
+            </span>
+          }
+        </span>
+        <span>Bag</span>
+      </div>
+    </button>
+  </div>
+</header>

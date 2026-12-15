@@ -1,0 +1,42 @@
+<div class="container py-4">
+  <h1 class="h3 mb-4">My Bag ({{ cart.count() }})</h1>
+
+  @for (item of cart.items(); track item.product._id) {
+    <div class="card mb-3">
+      <div class="card-body d-flex flex-wrap align-items-center gap-3">
+        <img [src]="item.product.image" [alt]="item.product.name"
+             width="80" height="80" class="object-fit-contain">
+
+        <div class="flex-grow-1">
+          <a class="fw-semibold text-reset text-decoration-none"
+             [routerLink]="['/product', item.product._id]">{{ item.product.name }}</a>
+          <div>{{ item.product.price | currency:'INR' }}</div>
+        </div>
+           <!-- increase and decraese product -->
+        <div class="d-flex align-items-center">
+          <button mat-icon-button type="button" aria-label="Decrease quantity"
+                  (click)="cart.changeQty(item.product._id, -1)">
+            <mat-icon>remove</mat-icon>
+          </button>
+          <span class="px-2">{{ item.qty }}</span>
+          <button mat-icon-button type="button" aria-label="Increase quantity"
+                  (click)="cart.changeQty(item.product._id, 1)">
+            <mat-icon>add</mat-icon>
+          </button>
+        </div>
+
+        <button mat-button type="button" (click)="cart.remove(item.product._id)">Remove</button>
+      </div>
+    </div>
+  } @empty {
+    <p>Your bag is empty.</p>
+    <a mat-flat-button routerLink="/shop">Shop now</a>
+  }
+
+    @if (cart.count()) {
+    <div class="text-end">
+      <p class="h5">Total: {{ cart.total() | currency:'INR' }}</p>
+      <a class="btn btn-dark" routerLink="/checkout">Checkout</a>
+    </div>
+  }
+</div>

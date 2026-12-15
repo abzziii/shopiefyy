@@ -1,0 +1,16 @@
+<div class="container py-4">
+  <h1 class="h3 mb-4">My Wishlist ({{ wishlist.items().length }})</h1>
+
+  <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3">
+    @for (item of wishlist.items(); track item._id) {
+      <div class="col">
+        <app-product-card [product]="item" />
+      </div>
+    }
+  </div>
+
+  @if (!wishlist.items().length) {
+    <p>Your wishlist is empty.</p>
+    <a mat-flat-button routerLink="/shop">Shop now</a>
+  }
+</div>

@@ -1,0 +1,21 @@
+<section class="arrivals">
+  <div class="section-heading">
+    <h2>New Arrivals</h2>
+    <a routerLink="/shop" class="view-all">View All New Arrivals →</a>
+  </div>
+
+  <div class="arrivals-row">
+    @for (item of paginatedProducts; track item._id) {
+      <app-product-card [product]="item" (addToCart)="onAdd($event)" />
+    }
+  </div>
+
+  <mat-paginator
+    [length]="products.length"
+    [pageSize]="pageSize"
+    [pageIndex]="pageIndex"
+    [hidePageSize]="true"
+    (page)="onPageChange($event)"
+    aria-label="Select page">
+  </mat-paginator>
+</section>

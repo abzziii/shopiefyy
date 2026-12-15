@@ -1,0 +1,22 @@
+<article class="seller position-relative" style="cursor: pointer" [routerLink]="['/product', product._id]">
+  <span class="badge-best">{{ product.specialtag }}</span>
+
+  <button type="button" class="btn btn-light rounded-circle position-absolute top-0 end-0 m-2 z-1"
+          (click)="wishlist.toggle(product); $event.stopPropagation()"
+          [attr.aria-pressed]="wishlist.has(product._id)" aria-label="Wishlist">
+    <span class="material-icons align-middle" [class.text-danger]="wishlist.has(product._id)">
+      {{ wishlist.has(product._id) ? 'favorite' : 'favorite_border' }}
+    </span>
+  </button>
+
+  <div class="media">
+    <img [src]="product.image" [alt]="product.name" loading="lazy">
+  </div>
+
+  <div class="info">
+    <h3><a class="text-reset text-decoration-none" [routerLink]="['/product', product._id]">{{ product.name }}</a></h3>
+    <strong>{{ product.price | currency:'INR' }}</strong>
+    <div class="rating"><span class="stars">{{ stars }}</span> ({{ product.reviews }})</div>
+    <p>{{ product.description }}</p>
+  </div>
+</article>

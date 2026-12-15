@@ -1,0 +1,34 @@
+<article class="card" [routerLink]="['/product', product._id]">
+
+  @if ((product.specialtag ?? '').trim().toLowerCase() === 'bestseller') {
+    <span class="badge-best">Bestseller</span>
+  }
+  <div class="media">
+    @if (discount) {
+      <span class="badge sale">-{{ discount }}%</span>
+    } @else if (product.isNewArrival) {
+      <span class="badge">New</span>
+    }
+
+        <button type="button" class="wish" [class.active]="wishlist.has(product._id)"
+            (click)="wishlist.toggle(product); $event.stopPropagation()"
+            [attr.aria-pressed]="wishlist.has(product._id)" aria-label="Wishlist">
+      <span class="material-icons">{{ wishlist.has(product._id) ? 'favorite' : 'favorite_border' }}</span>
+    </button>
+
+    <img [src]="product.image" [alt]="product.name" loading="lazy">
+  </div>
+
+  <h3><a class="text-reset text-decoration-none" [routerLink]="['/product', product._id]">{{ product.name }}</a></h3>
+
+  <p class="price">
+    <strong>{{ product.price | currency:'INR' }}</strong>
+    @if (discount) {
+      <del>{{ product.oldPrice | currency:'INR' }}</del>
+    }
+  </p>
+
+    <div class="bottom">
+    <span><span class="stars">{{ stars }}</span> ({{ product.reviews }})</span>
+  </div>
+</article>

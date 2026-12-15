@@ -1,0 +1,41 @@
+<div class="container py-4" style="max-width: 600px">
+  @if (placed) {
+    <h1 class="h3">Order placed successfully 🎉</h1>
+    <p>Payment: Cash on Delivery</p>
+    <a class="btn btn-dark" routerLink="/shop">Continue shopping</a>
+  }
+  @else if (!count()) {
+    <p>Nothing to order.</p>
+    <a class="btn btn-dark" routerLink="/shop">Shop now</a>
+  }
+  @else {
+    <h1 class="h3 mb-3">Checkout</h1>
+    @for (item of items(); track item.product._id) {
+      <p class="mb-1">{{ item.product.name }} × {{ item.qty }}</p>
+    }
+    <p class="h5 mb-4">Total: {{ total() | currency:'INR' }}</p>
+
+    <form [formGroup]="form" (ngSubmit)="placeOrder()" class="d-flex flex-column gap-2">
+      <mat-form-field appearance="outline">
+        <mat-label>Name</mat-label>
+        <input matInput formControlName="name">
+        <mat-error>Name is required</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Phone</mat-label>
+        <input matInput formControlName="phone" maxlength="10">
+        <mat-error>Enter a 10 digit phone number</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Address</mat-label>
+        <textarea matInput rows="3" formControlName="address"></textarea>
+        <mat-error>Address is required</mat-error>
+      </mat-form-field>
+
+      <p>Payment: Cash on Delivery</p>
+      <button type="submit" class="btn btn-dark" [disabled]="loading">Place Order</button>
+    </form>
+  }
+</div>
